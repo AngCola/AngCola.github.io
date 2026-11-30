@@ -79,7 +79,7 @@ body { max-width: 700px; margin: 30px auto; padding: 20px; background: radial-gr
 .chat-topline h2, .side-card h3 { color: #0366d6; font: bold 1.25em Arial, sans-serif; letter-spacing: normal; }
 .reset-button, .suggestions button, .composer, .composer input, .send-button,
 .bubble, .message-avatar, .source-link, .toggle-ui { color: #0366d6; border-color: #0366d6; background: transparent; }
-.send-button { background: #0366d6; color: orange !important; }
+.send-button { background: #0366d6; color: #fff2a8 !important; }
 .toggle-ui { background: #c9d8ee; }
 .lookup-toggle input:checked + .toggle-ui { background: #0366d6; }
 .lookup-toggle input:checked + .toggle-ui::after { background: white; }
@@ -91,3 +91,7 @@ body { max-width: 700px; margin: 30px auto; padding: 20px; background: radial-gr
 .footer { border-color: #0366d655; }
 .footer b { color: #0366d6; }
 @media (max-width: 650px) { body { margin: 14px auto; padding: 16px; }.intro { grid-template-columns: 1fr; }.side-panel { grid-template-columns: 1fr; }.about-card { grid-column: auto; } }
+.eliza-section { margin-top: 42px; padding-top: 24px; border-top: 2px solid #0366d6; scroll-margin-top: 14px; }
+.site-nav a { text-decoration: underline; }
+.footer a { color: #0366d6; text-decoration: underline; }
+.page-number { text-align: right; }
