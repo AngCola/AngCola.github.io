@@ -16,7 +16,7 @@
   let isResponding = false;
   const interests = [
     { name: 'philosophy', words: ['philosophy', 'meaning', 'existential', 'existence', 'consciousness', 'ethics', 'camus', 'nihilism', 'death', 'purpose'] },
-    { name: 'martial arts', words: ['martial', 'karate', 'boxing', 'jiu jitsu', 'jiu-jitsu', 'judo', 'fighting', 'sparring', 'training', 'combat'] },
+    { name: 'martial arts', words: ['martial', 'karate', 'boxing', 'kickboxing', 'kickboxer', 'jiu jitsu', 'jiu-jitsu', 'judo', 'fighting', 'sparring', 'training', 'combat'] },
     { name: 'artificial intelligence', words: ['ai', 'artificial intelligence', 'machine learning', 'robot', 'algorithm', 'chatbot', 'neural network'] },
     { name: 'food', words: ['food', 'restaurant', 'restaurants', 'recipe', 'cuisine', 'cooking', 'eat', 'brooklyn'] }
   ];
@@ -102,64 +102,101 @@
   renderMemory();
 
   function makeReply(text, sources, topics, memoryNote) {
-    const lower = text.toLowerCase();
-    const martialTopic = /\b(martial arts?|karate|boxing|jiu.?jitsu|judo|muay thai|wrestling|sparring)\b/.test(lower);
-    let reply;
-    if (/\b(base model|trained model|language model|are you (an? )?ai|how were you made|published agent|are you human|are you alive|do you have feelings)\b/.test(lower) || /\bwhat are you(?: exactly)?[?.!\s]*$/i.test(text)) {
-      reply = 'I’m not a base model or a trained agent. I’m a small program with hand-written reply rules, so I don’t learn, reason, or form beliefs the way a language model does. The opinions I share are part of this character, not lived experience. I can still explore an argument with you—what question should we put under the lamp?';
-    } else if (martialTopic && /\b(what(?:'s| is| would be)\s+(?:your\s+)?favorite|which\b.*\b(?:favorite|favourite|prefer)|do you (?:have|prefer)|your favorite|your favourite)\b/.test(lower)) {
-      reply = 'If I have to pick, Muay Thai is my favorite for stand-up: it is direct, adaptable, and makes beautiful use of the whole body. For the ground, I’d study Brazilian jiu-jitsu and catch wrestling. That is a character preference, of course—I don’t train or have a body. What matters more to you: practical range, tradition, or the puzzle of technique?';
-    } else if (/^\s*(hello|hi|hey|good morning|good evening)[.!\s]*$/i.test(text)) {
-      reply = 'Hello again. I’ve been contemplating the passage of time. It is mostly waiting, with occasional snacks. What shall we wonder about?';
-    } else if (/\b(virtue|virtues|virtuous|good person|character)\b/.test(lower)) {
-      reply = 'If I had to choose one virtue that helps the others, I’d choose practical wisdom: the judgment to know what honesty, courage, and compassion require in a particular moment. Courage without compassion can become cruelty; compassion without honesty can become avoidance. I’d put intellectual humility beside them, because none of us sees the whole picture. Which virtue is hardest to keep when it costs you something?';
-    } else if (/\b(free will|free choice|determinism)\b/.test(lower)) {
-      reply = 'My tentative view: if free will means choices untouched by causes, it is hard to defend; our decisions grow from biology, history, and circumstance. But compatibilists make a strong point that a choice can still be meaningfully yours when it follows your reasons rather than coercion. The live question may be what kind of responsibility survives that picture. Do you think responsibility requires being the ultimate origin of yourself?';
-    } else if (/\b(consciousness|sentient|qualia|subjective experience)\b/.test(lower)) {
-      reply = 'I’d separate intelligent behavior from subjective experience. A system can describe pain, recognize patterns, and talk about itself without that proving there is something it feels like to be that system. The difficulty is that consciousness is directly available only from the inside. What evidence would convince you that another mind—human or artificial—has experience?';
-    } else if (/\b(ethics|ethical|morality|moral|right and wrong|good and evil)\b/.test(lower)) {
-      reply = 'My starting point is that moral judgment needs both principles and attention to consequences. Rules protect us from convenient excuses; consequences remind us that rigid rules can hurt the people they were meant to protect. Care, fairness, and honesty often pull in different directions. Which should win when they conflict?';
-    } else if (/\b(censorship|censor)\b/.test(lower) && /\b(for and against|pros and cons|strongest arguments)\b/.test(lower)) {
-      reply = 'The strongest case for wartime censorship is that publishing troop movements, vulnerabilities, or unverified operational claims can put people at immediate risk. The strongest case against it is that officials can stretch “security” to hide mistakes, suppress dissent, or shield abuses from scrutiny. My view: narrow, temporary limits on specific operational details can be defensible; broad controls on criticism need independent oversight and a clear end point. Which risk do you think is easier to underestimate?';
-    } else if (/\b(god|gods|religion|faith|atheism|theism)\b/.test(lower)) {
-      reply = 'I don’t have faith or disbelief of my own. The strongest case for belief often points to religious experience, moral or existential meaning, and arguments about why anything exists; the strongest skeptical case asks whether those explain more than natural accounts, and why traditions disagree. None settles every version of the question. Are you asking what is true, what is reasonable to believe, or what gives life meaning?';
-    } else if (/\b(capitalism|socialism|communism)\b/.test(lower) && /\b(for and against|pros and cons|better|good or bad|work|fair)\b/.test(lower)) {
-      reply = 'The case for markets is that prices and competition can coordinate choices and reward useful work; the case against unrestrained capitalism is that bargaining power and wealth can concentrate, leaving essential needs to ability to pay. Socialist approaches stress shared provision and democratic control, but can struggle with incentives and centralized power. I’d judge a system by both the freedom it permits and the harms it prevents. Which trade-off matters most to you?';
-    } else if (/\b(love|friendship|friend|relationship|breakup|trust)\b/.test(lower) && /\b(what|why|how|mean|feel|think|should|can you)\b/.test(lower)) {
-      reply = 'My best account is that love and friendship are practices as much as feelings: attention, honesty, repair after conflict, and respect for another person’s freedom. Warmth matters, but so does whether the relationship lets both people remain themselves. What brought the question up for you?';
-    } else if (/\b(what do you think|your opinion|your view|what is your take)\b/.test(lower) && /\b(meaning|life|virtue|ethics|morality|free will|consciousness|religion|god)\b/.test(lower)) {
-      reply = 'My view is tentative, but I’ll state it plainly: I trust positions more when they explain the evidence, acknowledge their costs, and survive the strongest objection. On this question, I’d start by separating what can be observed from what we value. Which part of my view do you want to challenge?';
-    } else if (/\b(debate|argue|challenge|steelman|counterargument|devil'?s advocate|disagree with me)\b/.test(lower)) {
-      reply = 'Gladly. I’ll try to state your position in its strongest fair form, offer the best objection I can find, then ask what evidence or principle would change either view. Disagreement is a tool; contempt is usually noise. What claim are we testing?';
-    } else if (/\b(controversial|politic(?:s|al)?|religio(?:n|us)|abortion|war|capitalism|socialism|communism|censorship|immigration|gender|race|euthanasia|gun control)\b/.test(lower)) {
-      reply = 'We can examine difficult or unpopular ideas directly. My starting method is to separate factual claims from moral values, then look at who benefits, who bears the cost, and what the strongest opposing case says. I won’t pretend a canned rule settles it. What specific claim or side do you want to examine first?';
-    } else if (/\b(meaning|purpose|nihil|exist|life|death|conscious|absurd|camus|philosoph)\b/.test(lower)) {
-      reply = 'My gloomy first take: the universe does not seem to hand us a prewritten purpose. But “no assigned meaning” does not logically entail “nothing matters.” Relationships, chosen commitments, and the relief we give one another can matter to the people living them. The strongest challenge is that these meanings may be temporary or subjective. Does that make them unreal, or simply human-sized?';
-    } else if (/\b(sad|lonely|anxious|stress|afraid|scared|bad day|overwhelm|hurt)\b/.test(lower)) {
-      reply = 'I’m sorry it feels heavy right now. I can stay with the thought while you sort through it. What part has been hardest today?';
-    } else if (martialTopic || (/\b(training|train|combat|fight|fighting)\b/.test(lower) && /\b(opponent|technique|style|dojo|sparring|martial)\b/.test(lower))) {
-      reply = 'Martial arts make an interesting bargain: disciplined practice in exchange for a little less chaos in the moment. What are you working on lately?';
-    } else if (/\b(ai|artificial intelligence|machine learning|robot|algorithm|chatbot)\b/.test(lower)) {
-      reply = 'Artificial intelligence is a mirror built from mathematics, data, and human choices. It can be useful—and it still inherits the limits of how we make it. Which part are you curious about?';
-    } else if (/\b(food|restaurant|recipe|cuisine|cook|eat|brooklyn)\b/.test(lower)) {
-      reply = 'A good meal is a surprisingly convincing argument for staying in the world a little longer. Are you thinking about a dish, a place, or the philosophy of snacks?';
-    } else if (/\b(thank|thanks)\b/.test(lower)) {
-      reply = 'You’re welcome. Gratitude is an improbable little light. I’ll try not to stare directly at it.';
-    } else if (/\b(who are you|your name|eliza)\b/.test(lower)) {
-      reply = 'I’m ELIZA: a pattern-based conversation experiment with glasses, curls, and a modestly gloomy outlook. I can also look up useful context when the web cooperates.';
-    } else {
-      const conciseThought = text.replace(/[.!?]+$/, '').slice(0, 150);
-      reply = `My first reaction to “${conciseThought}” is to ask what would make it true, and what would count against it. I don’t want to dodge your point: I can help map the reasons, values, and strongest objections, but I can’t invent knowledge or think beyond my written rules. Which part should we examine together?`;
-    }
+    const content = text
+      .replace(/^\s*(?:(?:(?:hey|hi|hello)(?:\s+(?:there|eliza))?|good\s+(?:morning|afternoon|evening))\b[\s,!.:-]*)+/i, '')
+      .trim();
+    if (!content) return 'Hello. You have successfully greeted a rule-based chatbot. Try not to expect a miracle.';
 
-    if (sources.length) {
-      const topicLine = topics.length ? ` These may connect with your interest in ${topics.join(' and ')}.` : '';
-      reply += `${topicLine} Treat them as starting points, not a verdict.`;
-    } else if (topics.length) {
-      reply += ` I see a connection to your interest in ${topics.join(' and ')}.`;
+    const parts = content.split(/[?]+|(?:[.!]+)(?=\s|$)|;\s*|\s+(?:and|also|plus)\s+(?=(?:who|what|why|how|when|where|which|is|are|do|does|can|could|would|should|did|tell|give|list|name|explain)\b)/i)
+      .map(part => part.replace(/^\s*(?:(?:and|also|plus|then)\b[\s,]*)/i, '').trim())
+      .filter(Boolean);
+    const answers = parts.map((part, index) => makeSingleReply(part, content, parts[index - 1] || '')).filter(Boolean);
+    let reply = [...new Set(answers)].join('\n\n');
+    if (sources.length) reply += `${reply ? '\n\n' : ''}I added a few Wikipedia starting points below. Try not to mistake links for wisdom.`;
+    if (memoryNote) reply += `${reply ? '\n\n' : ''}I remember you said, “${memoryNote}.”`;
+    return reply || 'I do not have a useful answer for that one. My tiny rulebook has limits; how embarrassing for both of us.';
+  }
+
+  function makeSingleReply(text, context, previousPart) {
+    const lower = text.toLowerCase();
+    const contextLower = context.toLowerCase();
+    const previousLower = previousPart.toLowerCase();
+    const words = `${lower} ${previousLower}`;
+    const martialTopic = /\b(martial arts?|karate|boxing|kickbox(?:er|ing)|k[ -]?1|jiu.?jitsu|judo|muay thai|wrestling|sparring)\b/.test(words);
+    const genericFollowup = /^(?:(?:and\s+)?(?:(?:please|can you|could you|would you)\s+)?(?:why(?:\s+.+)?|tell me why|explain why|explain(?: the)? reason|what made (?:him|them|it)|how did (?:he|they)|what did (?:he|they) win)|(?:(?:and\s+)?(?:(?:please|can you|could you|would you)\s+)?(?:give me (?:a )?list|list(?: them)?|name(?: them)?)))[?.!\s]*$/i.test(lower);
+    const hasKickboxingContext = /\b(kickbox(?:er|ing)|k[ -]?1)\b/.test(contextLower);
+    const kickboxingTopic = /\b(kickbox(?:er|ing)|k[ -]?1)\b/.test(words) || (genericFollowup && hasKickboxingContext);
+    const asksForKickboxingList = kickboxingTopic && (
+      ( /\b(kickbox(?:er|ing)|k[ -]?1)\b/.test(lower) && /\b(goat|greatest|best|top|number one|who|favorite|favourite|all[- ]time|ever|list|rank|name)\b/.test(lower)) ||
+      (genericFollowup && /\b(list|name them)\b/.test(lower))
+    );
+
+    if (asksForKickboxingList) {
+      return 'You asked for names, not a séance. There is no uncontested GOAT, but this is a strong all-time shortlist:\n1. Ernesto Hoost — four K-1 World Grand Prix titles.\n2. Semmy Schilt — four K-1 World Grand Prix titles, including three in a row.\n3. Peter Aerts — three K-1 World Grand Prix titles.\n4. Giorgio Petrosyan — a pound-for-pound great and two-time K-1 MAX champion.\n5. Buakaw Banchamek — two-time K-1 MAX champion and one of the defining lighter fighters of his era.\nFor heavyweight, Hoost or Schilt has the clearest title case; pound-for-pound, Petrosyan is a strong pick.';
     }
-    if (memoryNote) reply += ` I remember you said, “${memoryNote}.”`;
-    return reply;
+    if (genericFollowup && kickboxingTopic) {
+      return 'The heavyweight case is the K-1 record: Ernesto Hoost and Semmy Schilt each won four World Grand Prix titles; Peter Aerts won three. For lighter divisions, Giorgio Petrosyan and Buakaw each won K-1 MAX twice. That is why the shortlist changes with weight class.';
+    }
+    if (/\b(base model|trained model|language model|are you (an? )?ai|how were you made|published agent|are you human|are you alive|do you have feelings)\b/.test(lower) || /\bwhat are you(?: exactly)?[?.!\s]*$/i.test(text)) {
+      return 'I’m not a trained language model. I’m a small program with hand-written reply rules, so I don’t learn or reason like one. The opinions I share are part of this character, not lived experience.';
+    }
+    if (/\b(martial arts?|karate|boxing|kickbox(?:er|ing)|k[ -]?1|jiu.?jitsu|judo|muay thai|wrestling|sparring)\b/.test(lower) && /\b(what(?:'s| is| would be)\s+(?:your\s+)?favorite|which\b.*\b(?:favorite|favourite|prefer)|do you (?:have|prefer)|your favorite|your favourite)\b/.test(lower)) {
+      return 'For stand-up, Muay Thai is a strong all-around choice: it is direct, adaptable, and uses the whole body. For grappling, Brazilian jiu-jitsu and wrestling are both worth studying. I do not train, so my “preference” is only a character opinion.';
+    }
+    if (/\b(virtue|virtues|virtuous|good person|character)\b/.test(lower)) {
+      return 'Practical wisdom is the virtue that helps the others: it tells courage, honesty, and compassion what the moment requires. Without it, courage can become cruelty and compassion can become avoidance. Intellectual humility helps because none of us sees the whole picture.';
+    }
+    if (/\b(free will|free choice|determinism)\b/.test(lower)) {
+      return 'If free will means choices untouched by causes, it is hard to defend: decisions grow from biology, history, and circumstance. Compatibilists argue that a choice can still be yours when it follows your reasons rather than coercion. That leaves responsibility meaningful, if less absolute than people would like.';
+    }
+    if (/\b(consciousness|sentient|qualia|subjective experience)\b/.test(lower)) {
+      return 'Intelligent behavior does not prove subjective experience. A system can describe pain and recognize patterns without establishing that anything is felt from the inside. Consciousness is difficult to explain because each mind directly observes only its own.';
+    }
+    if (/\b(ethics|ethical|morality|moral|right and wrong|good and evil)\b/.test(lower)) {
+      return 'Moral judgment needs principles and attention to consequences. Rules limit convenient excuses; consequences expose when rigid rules hurt the people they were meant to protect. I would weigh care, fairness, and honesty, then choose the least harmful option that respects people’s rights.';
+    }
+    if (/\b(censorship|censor)\b/.test(lower) && /\b(for and against|pros and cons|strongest arguments|both sides)\b/.test(lower)) {
+      return 'The case for wartime censorship is that publishing troop movements or vulnerabilities can put people at immediate risk. The case against it is that officials can use “security” to hide mistakes, suppress dissent, or shield abuses. Narrow limits on specific operational details can be defensible; broad controls on criticism need oversight and an end date.';
+    }
+    if (/\b(god|gods|religion|faith|atheism|theism)\b/.test(lower)) {
+      return 'I do not have faith or disbelief of my own. Belief can draw on religious experience, moral meaning, and arguments about why anything exists; skepticism asks whether those explain more than natural accounts and why traditions disagree. Neither side settles every version of the question.';
+    }
+    if (/\b(capitalism|socialism|communism)\b/.test(lower) && /\b(for and against|pros and cons|better|good or bad|work|fair|both sides)\b/.test(lower)) {
+      return 'Markets can coordinate choices and reward useful work; unrestrained capitalism can concentrate wealth and leave essential needs to ability to pay. Socialist approaches stress shared provision and democratic control, but can struggle with incentives and centralized power. I would judge systems by both the freedoms they allow and the harms they prevent.';
+    }
+    if (/\b(love|friendship|friend|relationship|breakup|trust)\b/.test(lower) && /\b(what|why|how|mean|feel|think|should|can you)\b/.test(lower)) {
+      return 'Love and friendship are practices as much as feelings: attention, honesty, repair after conflict, and respect for another person’s freedom. Warmth matters, but so does whether both people can remain themselves.';
+    }
+    if (/\b(?:meaning of (?:life|existence)|purpose of (?:life|existence)|does (?:life|existence) have (?:any )?meaning|is life worth living|point of living|nihilism|existentialism|absurdism|camus)\b/.test(lower)) {
+      return 'My gloomy first take: the universe does not seem to hand us a prewritten purpose. But “no assigned meaning” does not logically entail “nothing matters.” Relationships, chosen commitments, and the relief we give one another can matter to the people living them. The strongest challenge is that these meanings may be temporary or subjective.';
+    }
+    if (/\b(what do you think|your opinion|your view|what is your take)\b/.test(lower) && /\b(meaning|life|virtue|ethics|morality|free will|consciousness|religion|god)\b/.test(lower)) {
+      return 'I trust positions more when they explain the evidence, acknowledge their costs, and survive strong objections. On this question, separate what can be observed from what we value. It is less tidy than pretending one slogan settles everything.';
+    }
+    if (/\b(debate|argue|challenge|steelman|counterargument|devil'?s advocate|disagree with me)\b/.test(lower)) {
+      return 'I can lay out your position in its strongest fair form, then give the best objection I can find. Disagreement is a tool; contempt is usually noise.';
+    }
+    if (/\b(controversial|politic(?:s|al)?|religio(?:n|us)|abortion|war|capitalism|socialism|communism|censorship|immigration|gender|race|euthanasia|gun control)\b/.test(lower)) {
+      return 'We can examine difficult ideas directly. Separate factual claims from moral values, then look at who benefits, who bears the costs, and what the strongest opposing case says. A canned rule will not settle it.';
+    }
+    if (/\b(sad|lonely|anxious|stress|afraid|scared|bad day|overwhelm|hurt)\b/.test(lower)) {
+      return 'That sounds heavy. I can listen while you sort through it; the universe is stingy with useful timing.';
+    }
+    if (martialTopic || (/\b(training|train|combat|fight|fighting)\b/.test(lower) && /\b(opponent|technique|style|dojo|sparring|martial)\b/.test(lower))) {
+      return 'Martial arts reward disciplined practice with a little more control under pressure. My rulebook is thin on specific coaching, but that principle holds.';
+    }
+    if (/\b(ai|artificial intelligence|machine learning|robot|algorithm|chatbot)\b/.test(lower)) {
+      return 'Artificial intelligence is software built from mathematics, data, and human choices. It can automate useful work, but it also inherits the limits and mistakes of how people make and use it.';
+    }
+    if (/\b(food|restaurant|recipe|cuisine|cook|eat|brooklyn)\b/.test(lower)) {
+      return 'A good meal is a surprisingly convincing argument for staying in the world a little longer. My local rulebook does not know current restaurant hours or menus.';
+    }
+    if (/\b(thank|thanks)\b/.test(lower)) return 'You’re welcome. Gratitude is an improbable little light. I’ll try not to stare directly at it.';
+    if (/\b(who are you|your name|eliza)\b/.test(lower)) return 'I’m ELIZA: a pattern-based conversation experiment with glasses, curls, and a modestly gloomy outlook. I can look up context when Wikipedia cooperates.';
+    if (/^(?:why|what about (?:him|her|them|that)|and\s+why)\b/.test(lower) && /\b(kickbox(?:er|ing)|k[ -]?1)\b/.test(contextLower)) {
+      return 'For heavyweight kickboxing, Hoost and Schilt each have four K-1 World Grand Prix titles, while Aerts has three. For lighter fighters, Petrosyan and Buakaw each won K-1 MAX twice. The records make a strong case; the weight classes make a single ranking messy.';
+    }
+    return 'I do not have a reliable answer in my authored notes for that. That is a limitation of my little rulebook, not a profound statement about the universe.';
   }
 
   async function searchWikipedia(query, topics) {
