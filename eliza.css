@@ -55,8 +55,9 @@ h1 span { color: var(--purple); }
 @media (max-width: 420px) { .back-link { font-size: 10px; }.side-panel { grid-template-columns: 1fr; }.about-card { grid-column: auto; }.chat-topline h2 { font-size: 16px; }.suggestions > span { width: 100%; }.composer-foot { align-items: flex-start; gap: 8px; }.key-hint { padding-top: 3px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 
-/* Match the simple orange and blue style of the homepage. */
-body { max-width: 740px; margin: 30px auto; padding: 20px; background: orange; color: #0366d6; font: 16px/1.6 Arial, sans-serif; }
+/* Keep ELIZA in the homepage's simple blue-on-yellow style, with a soft galaxy glow. */
+:root { color-scheme: light; }
+body { max-width: 700px; margin: 30px auto; padding: 20px; background: radial-gradient(ellipse at 82% 8%, #d9c8ff70 0, transparent 24rem), radial-gradient(ellipse at 12% 62%, #fffbd788 0, transparent 28rem), #fff2a8; color: #0366d6; font: 16px/1.6 Arial, sans-serif; }
 .page-shell { max-width: none; margin: 0; padding: 0; }
 .topbar { height: auto; min-height: 42px; border-color: #0366d655; }
 .wordmark { font: 700 14px Arial, sans-serif; letter-spacing: 0; }
@@ -72,13 +73,16 @@ body { max-width: 740px; margin: 30px auto; padding: 20px; background: orange; c
 .portrait-wrap { min-height: 210px; }
 .portrait-caption span:first-child, .sparkle, .sparkle-two { color: #0366d6; }
 .workbench { grid-template-columns: 1fr; gap: 14px; padding: 10px 0 20px; }
-.chat-panel, .side-card, .signal-card, .note-card { border: 1px solid #0366d6; border-radius: 4px; background: #ffa500; box-shadow: none; }
+.chat-panel, .side-card, .signal-card, .note-card { border: 1px solid #0366d6; border-radius: 4px; background: #fff7cbcc; box-shadow: none; }
 .chat-panel { padding: 16px; }
 .chat-topline { border-color: #0366d655; }
 .chat-topline h2, .side-card h3 { color: #0366d6; font: bold 1.25em Arial, sans-serif; letter-spacing: normal; }
 .reset-button, .suggestions button, .composer, .composer input, .send-button,
 .bubble, .message-avatar, .source-link, .toggle-ui { color: #0366d6; border-color: #0366d6; background: transparent; }
 .send-button { background: #0366d6; color: orange !important; }
+.toggle-ui { background: #c9d8ee; }
+.lookup-toggle input:checked + .toggle-ui { background: #0366d6; }
+.lookup-toggle input:checked + .toggle-ui::after { background: white; }
 .message-avatar { color: #0366d6; }
 .bubble { border-radius: 4px; }
 .suggestions { border-color: #0366d655; }
